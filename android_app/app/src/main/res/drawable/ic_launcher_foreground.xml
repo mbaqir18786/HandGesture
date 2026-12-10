@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer TL ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#03DAC5"
+        android:strokeWidth="3.5"
+        android:pathData="M54,18 A36,36 0 1,1 53.99,18 Z" />
+    <!-- Letter T -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M29,37 H58 V44 H47 V71 H40 V44 H29 Z" />
+    <!-- Letter L -->
+    <path
+        android:fillColor="#03DAC5"
+        android:pathData="M61,37 H68 V64 H80 V71 H61 Z" />
+</vector>

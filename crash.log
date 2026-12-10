@@ -219,3 +219,58 @@ Traceback (most recent call last):
     ^^^^^^^^^^^^^^^^^^^^^
 AttributeError: 'VoiceFeedback' object has no attribute 'speak_text'
 
+Traceback (most recent call last):
+  File "C:\Computer-Vision-main\app.py", line 119, in <module>
+    main()
+    ~~~~^^
+  File "C:\Computer-Vision-main\app.py", line 106, in main
+    window = TeacherControlHub(config)
+  File "C:\Computer-Vision-main\ui\main_window.py", line 168, in __init__
+    self._init_engines()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Computer-Vision-main\ui\main_window.py", line 204, in _init_engines
+    self.tracker = PersonTracker(
+                   ~~~~~~~~~~~~~^
+        model_name=self.config.get("tracking.yolo_model", "yolov8n-pose.pt"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        max_distance_m=max_dist,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Computer-Vision-main\core\tracker.py", line 60, in __init__
+    self._init_model()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Computer-Vision-main\core\tracker.py", line 65, in _init_model
+    from ultralytics import YOLO
+  File "C:\Users\Baqir\AppData\Roaming\Python\Python313\site-packages\ultralytics\__init__.py", line 14, in <module>
+    from ultralytics.utils import ASSETS, SETTINGS
+  File "C:\Users\Baqir\AppData\Roaming\Python\Python313\site-packages\ultralytics\utils\__init__.py", line 26, in <module>
+    import torch
+  File "C:\Users\Baqir\AppData\Roaming\Python\Python313\site-packages\torch\__init__.py", line 3329, in <module>
+    from torch import _meta_registrations
+  File "C:\Users\Baqir\AppData\Roaming\Python\Python313\site-packages\torch\_meta_registrations.py", line 12, in <module>
+    from torch._decomp import (
+    ...<4 lines>...
+    )
+  File "C:\Users\Baqir\AppData\Roaming\Python\Python313\site-packages\torch\_decomp\__init__.py", line 302, in <module>
+    import torch._refs
+  File "C:\Users\Baqir\AppData\Roaming\Python\Python313\site-packages\torch\_refs\__init__.py", line 6930, in <module>
+    logical_not_ = _make_inplace(logical_not)
+  File "C:\Users\Baqir\AppData\Roaming\Python\Python313\site-packages\torch\_refs\__init__.py", line 627, in _make_inplace
+    _fn = register_decomposition(getattr(aten, inplace_name))(_fn)  # type: ignore[assignment]
+                                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Baqir\AppData\Roaming\Python\Python313\site-packages\torch\_ops.py", line 1448, in __getattr__
+    def __getattr__(self, op_name: str) -> OpOverloadPacket:
+    
+KeyboardInterrupt
+
+Traceback (most recent call last):
+  File "C:\Computer-Vision-main\ui\main_window.py", line 310, in _toggle_gesture_pause
+    self._set_gesture_paused(not self.is_gesture_paused, speak=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Computer-Vision-main\ui\main_window.py", line 336, in _set_gesture_paused
+    self.voice.speak_text("Gesture mouse paused. Voice only mode active.")
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'VoiceFeedback' object has no attribute 'speak_text'
+

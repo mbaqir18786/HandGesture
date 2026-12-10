@@ -291,24 +291,24 @@ class VoiceControlEngine:
             return
 
         # -------------------------------------------------------------
-        # 8. Presentation Commands (Classroom PPT Mode)
+        # 8. Presentation Commands (Classroom PPT Mode / Google Slides)
         # -------------------------------------------------------------
-        if "next slide" in p or "next page" in p:
+        if "next slide" in p or "next page" in p or p == "next" or p == "forward":
             pyautogui.press("right")
             self._notify("SLIDE", "Next Slide")
             return
 
-        if "previous slide" in p or "previous page" in p or "go back" in p:
+        if "previous slide" in p or "prev slide" in p or "previous page" in p or "back slide" in p or p == "previous" or p == "prev":
             pyautogui.press("left")
             self._notify("SLIDE", "Previous Slide")
             return
 
-        if "start presentation" in p or "slideshow" in p or "fullscreen" in p:
+        if "start presentation" in p or "slideshow" in p or "fullscreen" in p or p == "present" or "present" in words:
             pyautogui.press("f5")
             self._notify("PRESENTATION", "Fullscreen Slideshow")
             return
 
-        if "exit presentation" in p or "escape" in p or "exit fullscreen" in p:
+        if "exit presentation" in p or "escape" in p or "exit fullscreen" in p or "end show" in p:
             pyautogui.press("esc")
             self._notify("PRESENTATION", "Exited Presentation")
             return
