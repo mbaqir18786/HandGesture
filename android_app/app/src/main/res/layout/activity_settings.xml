@@ -56,7 +56,8 @@
             android:layout_marginTop="16dp"
             android:background="@drawable/rounded_background"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:visibility="gone">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -138,7 +139,8 @@
             android:layout_marginTop="16dp"
             android:background="@drawable/rounded_background"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:visibility="gone">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -192,7 +194,8 @@
             android:layout_marginTop="16dp"
             android:background="@drawable/rounded_background"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:visibility="gone">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -263,7 +266,8 @@
             android:layout_marginTop="16dp"
             android:background="@drawable/rounded_background"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:visibility="gone">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -344,7 +348,8 @@
                 android:layout_marginTop="24dp"
                 android:background="@drawable/btn_with_border"
                 android:text="@string/sign_out"
-                android:textColor="@android:color/white" />
+                android:textColor="@android:color/white"
+                android:visibility="gone" />
             <TextView
               android:id="@+id/appVersionText"
               android:layout_width="wrap_content"

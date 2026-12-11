@@ -77,10 +77,23 @@ android {
 
     }
 
+    signingConfigs {
+        create("release") {
+            val keystoreFile = rootProject.file("touchless-release.jks")
+            if (keystoreFile.exists()) {
+                storeFile = keystoreFile
+                storePassword = "touchless2026"
+                keyAlias = "touchless"
+                keyPassword = "touchless2026"
+            }
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

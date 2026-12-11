@@ -37,6 +37,7 @@ import com.touchless.voice.utilities.VideoAssetManager
 import com.touchless.voice.utilities.WakeWordManager
 import com.touchless.voice.utilities.PandaState
 import com.touchless.voice.utilities.PandaStateManager
+import com.touchless.voice.utilities.AppUpdateManager
 import com.touchless.voice.utilities.DeltaStateColorMapper
 import com.touchless.voice.views.DeltaSymbolView
 import com.google.firebase.Firebase
@@ -190,6 +191,7 @@ class MainActivity : BaseNavigationActivity() {
         setupClickListeners()
         showLoading(true)
         performBillingCheck()
+        checkForAppUpdateSilently()
         
         // Standalone mode: demo video assets removed
 
@@ -255,6 +257,37 @@ class MainActivity : BaseNavigationActivity() {
         }
     }
 
+    private fun checkForAppUpdateSilently() {
+        val updateBtn = findViewById<TextView>(R.id.btn_update_app) ?: return
+        updateBtn.visibility = View.GONE
+        lifecycleScope.launch {
+            val info = AppUpdateManager.checkForUpdate()
+            if (info != null) {
+                updateBtn.text = "Update Available (v${info.latestVersion})"
+                updateBtn.visibility = View.VISIBLE
+                updateBtn.setOnClickListener {
+                    AppUpdateManager.showUpdateDialog(this@MainActivity, info)
+                }
+            }
+        }
+    }
+
+    private fun stopConversationalAgent() {
+        try {
+            stopService(Intent(this, ConversationalAgentService::class.java))
+        } catch (_: Exception) {}
+        try {
+            stopService(Intent(this, com.touchless.voice.services.FloatingPandaButtonService::class.java))
+        } catch (_: Exception) {}
+        try {
+            stopService(Intent(this, com.touchless.voice.services.EnhancedWakeWordService::class.java))
+        } catch (_: Exception) {}
+        if (::pandaStateManager.isInitialized) {
+            pandaStateManager.setState(PandaState.IDLE)
+        }
+        Toast.makeText(this, "Touchless (TL) stopped.", Toast.LENGTH_SHORT).show()
+    }
+
     private fun startConversationalAgent() {
         val serviceIntent = Intent(this, ConversationalAgentService::class.java).apply {
             if (ConversationalAgentService.isRunning) {
@@ -296,6 +329,9 @@ class MainActivity : BaseNavigationActivity() {
         }
         findViewById<TextView>(R.id.examples_link).setOnClickListener {
             showExamplesDialog()
+        }
+        findViewById<TextView>(R.id.btn_stop_assistant)?.setOnClickListener {
+            stopConversationalAgent()
         }
         
         // Add click listener to delta symbol
@@ -541,7 +577,7 @@ class MainActivity : BaseNavigationActivity() {
 
     private fun updateDefaultAssistantButtonVisibility() {
         val btn = findViewById<TextView>(R.id.btn_set_default_assistant)
-        btn.visibility = if (isThisAppDefaultAssistant()) View.GONE else View.VISIBLE
+        btn.visibility = View.GONE
     }
 
     private fun showLoading(show: Boolean) {

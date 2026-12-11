@@ -22,12 +22,13 @@
         android:paddingTop="8dp"
         android:paddingBottom="8dp">
 
-        <!-- Triggers -->
+        <!-- Triggers (hidden) -->
         <LinearLayout
             android:id="@+id/nav_triggers"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:visibility="gone"
             android:clickable="true"
             android:focusable="true"
             android:background="?attr/selectableItemBackground"
@@ -49,12 +50,13 @@
                 android:textSize="12sp" />
         </LinearLayout>
 
-        <!-- Moments -->
+        <!-- Moments (hidden) -->
         <LinearLayout
             android:id="@+id/nav_moments"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:visibility="gone"
             android:clickable="true"
             android:focusable="true"
             android:background="?attr/selectableItemBackground"
